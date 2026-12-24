@@ -33,7 +33,7 @@ const s3 = new S3Client({
 const FEED_URL = "https://gtfs.ztp.krakow.pl/GTFS_KRK.zip";
 
 // Check whether an object is saved with given key and save its etag
-const result = await checkIfObjectExists("schedule-storage", "krakow/zip");
+const result = await checkIfObjectExists("schedule-storage", "krakow/gtfs");
 const savedEtag = result.exists ? result.metadata?.["source-etag"] : null;
 
 // Fetch current gtfs and check if it changed using etag
@@ -58,7 +58,7 @@ console.log(zip.length, etag);
 
 await s3.send(new PutObjectCommand({
     Bucket: "schedule-storage",
-    Key: "krakow/zip",
+    Key: "krakow/gtfs",
     Body: zip,
     ContentType: contentType,
     Metadata: etag ? { "source-etag": etag } : {},
